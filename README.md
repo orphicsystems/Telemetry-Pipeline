@@ -133,3 +133,84 @@ The system outputs:
 ---
 
 ## Architecture Overview
+
+ingestion/
+document parsing + structural extraction
+
+geometry/
+primitive reconstruction (points, lines, surfaces)
+
+constraints/
+constraint graph builder
+
+jacobian/
+sensitivity field extraction
+
+lagrangian/
+global structural consistency functional
+
+export/
+STAQ-compatible geometry output format
+
+
+## Design Constraints
+
+- C++17 or higher  
+- deterministic parsing pipeline  
+- modular geometry + constraint backend  
+- no dependency on ML frameworks required  
+- reproducible structural reconstruction  
+
+---
+
+## System Outputs
+
+SICRE produces:
+
+### Geometric Output
+- reconstructed spatial structures  
+- coordinate embeddings  
+- structural primitives  
+
+### Constraint Output
+- graph of spatial relationships  
+- physical and geometric constraints  
+
+### Analytical Output
+- Jacobian sensitivity fields  
+- Lagrangian consistency functional  
+- structural stability metrics  
+
+---
+
+## Relationship to STAQ Stack
+
+SICRE is the **structural input layer** for STAQ systems:
+
+- feeds **Geodesic Coordinate Engine (GCE)**  
+- provides constraint graphs for **LCF (Lattice Filter)**  
+- supplies evaluation structure for **SET framework**  
+
+It acts as:
+
+> the transformation layer from archival geometry → computable state space
+
+---
+
+## Scope Definition
+
+This system is not:
+
+- a language model  
+- a vision classifier  
+- a training dataset pipeline  
+
+It is:
+
+> a deterministic geometric constraint reconstruction engine for structural systems
+
+---
+
+## License
+
+TBD
