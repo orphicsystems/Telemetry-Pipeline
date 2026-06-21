@@ -1,10 +1,10 @@
-# Spatial-Ingestion-Engine-STAQ
+# Spatial Ingestion Engine (SICRE - STAQ)
 
-a geometric knowledge extraction + spatial reconstruction pipeline from archival architectural corpora into a STAQ-compatible computable representation.
+Part of the STAQ Cyber-Physical Inference and Calibration Stack
 
-A C++ geometry-driven ingestion system that converts archival architectural and structural documents into a computable constraint field for use in STAQ-based geodesic and lattice inference systems.
+A geometry-driven constraint extraction system that converts archival architectural and structural documents into a computable constraint field for STAQ-based geodesic and lattice inference systems.
 
-It extracts spatial structure from historical architectural sources and reconstructs them as a unified system of geometric constraints, Jacobian fields, and variational (Lagrangian-like) structure representations.
+It extracts spatial structure from historical architectural sources and reconstructs them as a unified system of geometric constraints, Jacobian fields, and variational (Lagrangian-like) structural representations.
 
 ---
 
@@ -24,89 +24,75 @@ It is designed for:
 
 ## Core Idea
 
-Instead of treating documents as information sources, SICRE treats them as:
+Instead of treating documents as passive information sources, SICRE treats them as:
 
-> incomplete projections of an underlying geometric constraint system
+> observations of an underlying geometric constraint system
 
-The engine reconstructs:
+The engine reconstructs the latent structure by inferring:
 
 - spatial primitives  
 - structural relationships  
 - implicit constraints  
 - measurement consistency fields  
 
-and embeds them into a STAQ-compatible geometric representation.
+and embeds them into a STAQ-compatible constraint representation.
 
 ---
 
 ## System Model
 
-The ingestion pipeline produces a structured constraint system:
-
 ### 1. Geometric Primitive Extraction
-- points, lines, surfaces, volumes
-- structural elements (walls, beams, supports)
-- coordinate references when available
+- points, lines, surfaces, volumes  
+- structural elements (walls, beams, supports)  
+- coordinate references when available  
 
 ---
 
 ### 2. Constraint Graph Construction
-Transforms extracted elements into:
 
-- distance constraints  
-- angle constraints  
-- alignment constraints  
-- structural dependency relations  
-
-Represented as a graph:
+Constructs a structured constraint system:
 
 \[
 G = (V, E)
 \]
 
+where:
+- nodes = geometric primitives  
+- edges = structural or measurement constraints  
+
 ---
 
 ### 3. Jacobian Field Construction
 
-The system computes sensitivity structure:
+Defines local structural sensitivity:
 
 \[
 J_{ij} = \frac{\partial C_i}{\partial x_j}
 \]
 
-Where:
-- \(C_i\) = constraint violation terms  
-- \(x_j\) = geometric state variables  
-
-This encodes:
-> how perturbations in geometry affect constraint consistency
+This represents:
+> how changes in geometry propagate through constraint violations
 
 ---
 
 ### 4. Lagrangian Constraint Field
 
-A global structural consistency functional:
+Defines global structural consistency:
 
 \[
 \mathcal{L}(x) = \sum_i \lambda_i C_i(x)
 \]
 
-Where:
-- \(C_i\) = extracted constraints  
-- \(\lambda_i\) = inferred structural weights  
-
-This defines:
-> global architectural consistency over reconstructed geometry
+This represents:
+> global consistency of reconstructed architectural geometry under all constraints
 
 ---
 
 ### 5. Spatial Reconstruction Output
 
-The system outputs:
-
 - constraint-satisfying geometric reconstruction  
-- Jacobian sensitivity maps  
-- Lagrangian stability field  
+- Jacobian sensitivity maps (local structure response)  
+- Lagrangian stability field (global consistency measure)  
 - inferred structural dependency graph  
 
 ---
@@ -118,7 +104,7 @@ The system outputs:
 - Jacobian field extraction from constraint interactions  
 - Lagrangian-based global consistency modeling  
 - integration with geodesic coordinate engine (GCE)  
-- compatibility with lattice-constrained filter (LCF)  
+- calibration support for lattice inference systems (LCF)  
 
 ---
 
@@ -128,7 +114,7 @@ The system outputs:
 - structural inference from incomplete engineering documentation  
 - spatial consistency validation across archival sources  
 - pre-processing layer for STAQ geometric systems  
-- constraint generation for simulation environments  
+- constraint generation for simulation and evaluation environments  
 
 ---
 
@@ -152,6 +138,7 @@ global structural consistency functional
 export/
 STAQ-compatible geometry output format
 
+---
 
 ## Design Constraints
 
@@ -164,8 +151,6 @@ STAQ-compatible geometry output format
 ---
 
 ## System Outputs
-
-SICRE produces:
 
 ### Geometric Output
 - reconstructed spatial structures  
@@ -185,15 +170,16 @@ SICRE produces:
 
 ## Relationship to STAQ Stack
 
-SICRE is the **structural input layer** for STAQ systems:
+SICRE is the structural input and calibration substrate for STAQ systems:
 
-- feeds **Geodesic Coordinate Engine (GCE)**  
-- provides constraint graphs for **LCF (Lattice Filter)**  
-- supplies evaluation structure for **SET framework**  
+- feeds Geodesic Coordinate Engine (GCE)  
+- provides constraint graphs for Lattice-Constrained Filter (LCF)  
+- supplies evaluation structure for SET framework  
+- supports cross-domain calibration across simulation and real-world data  
 
 It acts as:
 
-> the transformation layer from archival geometry → computable state space
+> the transformation layer from archival geometry → computable constraint space
 
 ---
 
@@ -207,10 +193,4 @@ This system is not:
 
 It is:
 
-> a deterministic geometric constraint reconstruction engine for structural systems
-
----
-
-## License
-
-TBD
+> a deterministic geometric constraint reconstruction engine for structural inference systems
