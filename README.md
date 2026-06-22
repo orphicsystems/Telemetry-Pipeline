@@ -1,4 +1,4 @@
-# Data Ingestion Protocol (DIP)
+# STAQ Ingestion Protocol
 
 A deterministic spatiotemporal geometry extraction system that converts archival architectural, structural, and observational documents into a **computable constraint field** for downstream STAQ inference systems.
 
