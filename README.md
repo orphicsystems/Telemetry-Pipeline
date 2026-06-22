@@ -25,23 +25,23 @@ Where:
 
 ```⚙️ System Architecture
 
-<br>**Hardware / OS Telemetry
-<br>**│
-<br>**▼
-<br>**+----------------------+
-<br>**| HAL Layer (C++/Rust)
-<br>**+----------------------+
-<br>**│
-<br>**▼
-<br>**Telemetry Vector Tₜ
-<br>**│
-<br>**┌──────┼──────────────┬──────────────┐
-<br>**▼ ▼ ▼ ▼
-<br>**Gₜ Cₜ Dₜ Uₜ
-<br>**Geometry Constraints Dynamics Uncertainty
-<br>**│
-<br>**▼
-<br>**Structured State S(t)
+**Hardware / OS Telemetry
+**│
+**▼
+**+----------------------+
+**| HAL Layer (C++/Rust)
+**+----------------------+
+**│
+**▼
+**Telemetry Vector Tₜ
+**│
+**┌──────┼──────────────┬──────────────┐
+**▼ ▼ ▼ ▼
+**Gₜ Cₜ Dₜ Uₜ
+**Geometry Constraints Dynamics Uncertainty
+**│
+**▼
+**Structured State S(t)
 
 
 ---
