@@ -1,333 +1,204 @@
-# STAQ Ingestion Protocol
+# STAQ Ingestion Protocol 
 
-A deterministic spatiotemporal geometry extraction system that converts archival architectural, structural, and observational documents into a **computable constraint field** for downstream STAQ inference systems.
+DIP is a **probabilistic constraint-field compiler** that converts archival spatial and structural documents into a **multi-layer spatiotemporal state representation** with explicit uncertainty and causal separation.
 
-DIP reconstructs not only spatial structure, but the underlying **constraint manifold and its temporal stability structure**.
+It does not assume determinism. It explicitly models:
 
-It encodes archival data as:
-
-- geometric primitives  
-- constraint graphs  
-- Jacobian sensitivity fields  
-- Lagrangian consistency functionals  
-- Lyapunov stability fields  
-- spatiotemporal state representations I(x,y,t)  
+- what is known
+- what is inferred
+- what is uncertain
+- what evolves causally
 
 ---
 
-## Purpose
+# 1. Structural Decomposition (KEY FIX)
 
-DIP transforms unstructured spatial documentation into:
+Instead of a single unified field, DIP outputs four coupled layers:
 
-> a structured, computable representation of geometry, constraints, and stability over time suitable for physical inference systems
-
-It is designed for:
-
-- archival architectural surveys (1940–1990)
-- structural engineering reports
-- annotated diagrams and schematics
-- temporal measurement logs
-- incomplete or partially observed spatial systems
+- Geometry Layer → what exists spatially  
+- Constraint Layer → what must hold structurally  
+- Causal Dynamics Layer → how states evolve over time  
+- Uncertainty Layer → what is unknown or underdetermined  
 
 ---
 
-## Core Concept
+# 2. Core State Representation
 
-DIP treats documents not as static descriptions, but as:
+DIP defines a structured state:
 
-> sampled observations of a latent spatiotemporal constraint field
-
-The goal is to reconstruct:
-
-- spatial structure  
-- constraint topology  
-- dynamic evolution behavior  
-- stability constraints over time  
-- energy-consistent geometric flow  
-
----
-
-## Signal Interpretation Axiom (NEW)
-
-All inputs are treated as **field samples**, not documents:
-
-\[
-I(x, y, t)
-\]
+S(x, y, t) = { G, C, D, U }
 
 Where:
-- \(x, y\) = spatial manifold coordinates  
-- \(t\) = implicit or explicit temporal axis  
-- value = signal intensity / structural density / measurement encoding  
+
+- G(x,y,t): geometric structure (spatial configuration)
+- C(x,y,t): constraint manifold (valid structural relationships)
+- D(x,y,t): causal dynamics field (state transitions over time)
+- U(x,y,t): uncertainty field (ambiguity, missingness, conflict)
 
 ---
 
-## Sampling Operator Model (NEW)
+# 3. Uncertainty as First-Class State
 
-DIP interprets data as one of two operator classes:
+Uncertainty is explicitly modeled:
 
-### 🟢 PNG-like Operator (Lossless State Sampling)
-- exact structural reconstruction
-- invertible encoding of geometry
-- preserves constraint topology
+U(x,y,t) = P(missing structure, ambiguity, conflicting observations)
 
-\[
-\mathcal{O}_{PNG}(I) = I
-\]
+Key properties:
+
+- incomplete documents are not forced into full reconstruction
+- ambiguity is preserved, not hidden
+- uncertainty propagates downstream intentionally
+
+---
+
+# 4. Separation of Geometry and Causality
+
+### Geometry (G)
+- static spatial structure
+- topology and layout
+- physical arrangement
+
+### Causality (D)
+- state transitions
+- temporal dependencies
+- propagation rules
+
+### Constraint (C)
+- validity rules over structure and dynamics
+
+Causality is not inferred from geometry alone — it is a separate field constrained by structure.
+
+---
+
+# 5. Pipeline Structure (Decomposed Compiler)
+
+DIP operates as a staged compiler:
+
+Document Input
+    ↓
+(1) Geometric Reconstruction → G
+    ↓
+(2) Constraint Extraction → C
+    ↓
+(3) Causal Inference → D
+    ↓
+(4) Uncertainty Modeling → U
+    ↓
+Structured State Output S(x,y,t)
+
+Each stage is independently testable and correctable.
+
+---
+
+# 6. Layered Loss Functions
+
+Instead of a single loss, DIP uses four:
+
+## Geometry Loss
+LG = spatial inconsistency
+
+## Constraint Loss
+LC = violation of structural rules
+
+## Causal Loss
+LD = inconsistent temporal transitions
+
+## Uncertainty Loss
+LU = miscalibrated confidence / entropy error
+
+Total system loss:
+
+L = αLG + βLC + γLD + δLU
+
+---
+
+# 7. PNG vs JPEG Operators (Fidelity Modes)
+
+## 🟢 PNG Operator (Lossless Mode)
+
+Preserves:
+- full geometry (G)
+- full constraints (C)
+- full causal structure (D)
+- explicit uncertainty (U)
 
 Used for:
+- simulation
+- audit
 - ground truth reconstruction
-- SET validation
-- full constraint graph recovery
 
 ---
 
-### 🔴 JPEG-like Operator (Energy Projection Sampling)
-- lossy projection onto low-frequency structural manifold
-- removes high-energy noise components
-- stabilizes perceptual structure
+## 🔴 JPEG Operator (Projected Mode)
 
-\[
-\mathcal{O}_{JPEG}(I) = \Pi_{V} (I)
-\]
+Projects state onto a reduced manifold:
 
-Where \(V\) is a low-energy (Lyapunov-consistent) subspace.
+S → Π𝓜(G, C, D)
+
+While:
+- compressing uncertainty into bounded envelopes
 
 Used for:
-- approximate reconstruction
-- bandwidth-limited inference
-- edge system compression
+- real-time coordination
+- prediction markets
+- edge inference systems
 
 ---
 
-## System Pipeline
+# 8. Causal Structure Definition
 
-Document Input  
-↓  
-Spatiotemporal Signal Interpretation I(x,y,t)  
-↓  
-Geometric Primitive Extraction  
-↓  
-Constraint Graph Construction  
-↓  
-Jacobian Field Synthesis  
-↓  
-Lagrangian Consistency Modeling  
-↓  
-Lyapunov Stability Field Construction  
-↓  
-Structured Field Output  
+Causality is defined as:
+
+D(x,y,t): directed transitions over constrained state space
+
+Key rule:
+
+- geometry constrains possible transitions
+- constraints restrict allowable dynamics
+- uncertainty modulates confidence in transitions
 
 ---
 
-## System Model
+# 9. Relationship to STAQ Stack
 
-### 1. Geometric Primitive Extraction
+DIP produces structured state S(x,y,t) which feeds:
 
-Extracts fundamental spatial entities:
-
-- points (reference anchors)
-- lines (edges, beams, alignments)
-- surfaces (walls, planes)
-- volumes (enclosures)
-
-\[
-\mathcal{P} = \{p_i\}
-\]
+- Geodesic Coordinate Engine (GCE) → spatial normalization
+- Lattice Constraint Layer (SLCM) → constraint validation
+- SET → system stress testing
+- STAQ inference layer → observability optimization
 
 ---
 
-### 2. Constraint Graph Construction
+# 10. System Output
 
-Defines structural relationships:
+DIP outputs a multi-layer representation:
 
-\[
-G = (V, E)
-\]
+## Geometric Layer
+- spatial primitives
+- structural embeddings
 
-Where:
-- \(V\) = geometric primitives  
-- \(E\) = physical or measured constraints  
+## Constraint Layer
+- graph G = (V, E)
+- physical relationships
 
-Edges encode:
-- adjacency
-- alignment
-- distance constraints
-- structural tolerances
+## Causal Layer
+- temporal evolution field D(x,y,t)
 
----
-
-### 3. Jacobian Field Construction
-
-Defines local sensitivity of constraints:
-
-\[
-J_{ij} = \frac{\partial C_i}{\partial x_j}
-\]
-
-Interpreted as:
-> propagation of perturbations through structural constraints
-
-Used for:
-- sensitivity mapping
-- instability detection
-- structural coupling analysis
+## Uncertainty Layer
+- entropy field U(x,y,t)
 
 ---
 
-### 4. Lagrangian Consistency Field
+# 11. Scope Definition
 
-Defines global structural validity:
+DIP is NOT:
 
-\[
-\mathcal{L}(x) = \sum_i \lambda_i C_i(x)
-\]
+- a machine learning model
+- a vision system
+- a probabilistic generative model
+- a language model
 
-Interpreted as:
-> global geometric coherence under constraint enforcement
+DIP IS:
 
-Used for:
-- reconstruction optimization
-- structural validity scoring
-- constraint reconciliation
-
----
-
-### 5. Lyapunov Stability Field (NEW CORE LAYER)
-
-Defines temporal admissibility of reconstructed evolution:
-
-\[
-V(x,t)
-\]
-
-Where:
-- \(V(x,t)\) = system instability / energy function
-
-Stability condition:
-
-\[
-V(x_{t+1}) \leq V(x_t)
-\]
-
-Interpreted as:
-> only monotonic-stable state transitions are allowed
-
-This ensures:
-- drift suppression over time
-- stable reconstruction trajectories
-- physically admissible evolution of inferred structure
-
----
-
-## Key Features
-
-- deterministic document → spatiotemporal field conversion  
-- constraint graph synthesis from archival data  
-- Jacobian-based structural sensitivity modeling  
-- Lagrangian global consistency formulation  
-- Lyapunov-stabilized temporal evolution modeling  
-- dual-mode sampling (PNG/JPEG operator space)  
-- integration-ready with STAQ inference stack  
-
----
-
-## Intended Use Cases
-
-- historical architectural reconstruction  
-- incomplete structural inference  
-- temporal consistency modeling of physical systems  
-- constraint generation for simulation engines  
-- geodesic + lattice inference preprocessing  
-- drift-aware system reconstruction pipelines  
-
----
-
-## Architecture Overview
-
-ingestion/  
-→ document parsing + signal extraction  
-
-geometry/  
-→ primitive extraction + manifold embedding  
-
-constraints/  
-→ constraint graph construction  
-
-jacobian/  
-→ sensitivity field computation  
-
-lagrangian/  
-→ global consistency functional  
-
-lyapunov/  
-→ stability field construction  
-
-export/  
-→ STAQ-compatible field representation  
-
----
-
-## Design Constraints
-
-- C++17 or higher  
-- fully deterministic execution  
-- modular geometry backend  
-- reproducible field reconstruction outputs  
-- no dependency on ML frameworks required  
-- real-time or near real-time compatibility optional  
-
----
-
-## System Outputs
-
-### Geometric Layer
-- reconstructed spatial primitives  
-- manifold embeddings  
-- coordinate fields  
-
-### Constraint Layer
-- structural graph G=(V,E)  
-- physical relationships  
-
-### Analytical Layer
-- Jacobian sensitivity fields  
-- Lagrangian consistency surfaces  
-- Lyapunov stability field V(x,t)  
-
-### Field Layer
-- spatiotemporal representation I(x,y,t)  
-- multi-resolution structural encoding (PNG/JPEG modes)  
-
----
-
-## Relationship to STAQ Stack
-
-SICRE is the **spatiotemporal structural ingestion layer** in STAQ.
-
-It provides:
-
-- inputs to Geodesic Coordinate Engine (GCE)  
-- constraint graphs for Lattice Constraint Layer (SLCM)  
-- stability-aware state initialization for estimators  
-- ground-truth scaffolding for SET  
-- field-level calibration substrate for full system inference  
-
-In system terms:
-
-> SICRE converts archival spatial knowledge into a Lyapunov-stabilized constraint field representation
-
----
-
-## Scope Definition
-
-DIP is not:
-
-- a machine learning model  
-- a vision system  
-- a probabilistic generative model  
-- a language processing system  
-
-It is:
-
-> a deterministic spatiotemporal constraint field reconstruction engine for physical inference systems
+> a structured spatiotemporal constraint-field compiler with explicit uncertainty and causal decomposition for physical inference systems
