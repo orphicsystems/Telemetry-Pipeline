@@ -25,23 +25,23 @@ Where:
 
 ## ⚙️ System Architecture
 
-Hardware / OS Telemetry
-│
-▼
-+----------------------+
-| HAL Layer (C++/Rust)
-+----------------------+
-│
-▼
-Telemetry Vector Tₜ
-│
-┌──────┼──────────────┬──────────────┐
-▼ ▼ ▼ ▼
-Gₜ Cₜ Dₜ Uₜ
-Geometry Constraints Dynamics Uncertainty
-│
-▼
-Structured State S(t)
+**Hardware / OS Telemetry
+**│
+**▼
+**+----------------------+
+**| HAL Layer (C++/Rust)
+**+----------------------+
+**│
+**▼
+**Telemetry Vector Tₜ
+**│
+**┌──────┼──────────────┬──────────────┐
+**▼ ▼ ▼ ▼
+**Gₜ Cₜ Dₜ Uₜ
+**Geometry Constraints Dynamics Uncertainty
+**│
+**▼
+**Structured State S(t)
 
 
 ---
