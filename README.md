@@ -23,7 +23,7 @@ Where:
 
 ---
 
-## ⚙️ System Architecture
+```⚙️ System Architecture
 
 <br>**Hardware / OS Telemetry
 <br>**│
