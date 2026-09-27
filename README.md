@@ -1,4 +1,14 @@
-# 📡 STAQNET-Telemetry-Pipeline
+# STAQNET Telemetry Pipeline
+
+Part of **Notation Systems** — data, modelling, and visualization for physical systems.
+
+[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management) · [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler)
+
+**Naming:** STAQNET Telemetry Pipeline is this repository's project title. The
+retained design outline below uses the historical abbreviation **DIP**. CIW
+remains the engineering workbench's runtime identity; GSC is the current title
+of the former Payload Terminal V0. These links describe adjacent projects, not
+an implemented adapter, a real-time qualification, or permission to control hardware.
 
 > A real-time C++/Rust-style cyber-physical telemetry ingestion system that compiles raw hardware signals into a structured, constraint-aware, spatiotemporal state representation.
 
