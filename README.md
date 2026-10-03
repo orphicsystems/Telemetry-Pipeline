@@ -16,7 +16,7 @@ As the parent organization, it operates through three divisions:
 
 **Repository role:** **Notation Systems Inc**. STAQNET is currently a retained design outline for compiling telemetry into geometry, constraints, dynamics, and uncertainty representations. It frames future measurement and state-estimation infrastructure for machines and other physical systems. Executable ingestion, sensor fusion, real-time qualification, NET adapters, and operational control require implementation and application validation.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management) · [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Evidence and State Management (ESM)](https://github.com/atomtrapping/Notations-State-Ledger) · [Geospatial Systems Compiler (GSC)](https://github.com/atomtrapping/Notations-FrameMapper-RunTime)
 
 **Naming:** STAQNET Telemetry Pipeline is this repository's project title. The
 retained design outline below uses the historical abbreviation **DIP**. CIW
