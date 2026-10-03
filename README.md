@@ -1,6 +1,16 @@
 # STAQNET Telemetry Pipeline
 
-Part of **Notation Systems** — data, modelling, and visualization for physical systems.
+## Organization
+
+**Notation Systems Inc** is the parent organization. Its operating divisions are:
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games and interactive worlds |
+| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
+| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+
+**Repository role:** **Notation Systems Inc** supports shared telemetry and physical system instrumentation infrastructure.
 
 [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management) · [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler)
 
