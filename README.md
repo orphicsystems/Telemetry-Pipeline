@@ -1,4 +1,4 @@
-# STAQNET Telemetry Pipeline
+# Geometric Reconciliation Engine
 
 ## Organization
 
